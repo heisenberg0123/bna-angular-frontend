@@ -1,27 +1,23 @@
-# AppGPCFront
+# BNA Angular Frontend
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.0.
+Ce projet est le frontend de l'application de gestion bancaire pour la banque BNA, développé avec Angular. 
+Il fournit une interface utilisateur réactive pour les opérations bancaires, avec des permissions basées sur les rôles.
 
-## Development server
+## Fonctionnalités
+- Interface pour la gestion des utilisateurs et des tables (`employees`, `transactions`, etc.).
+- Authentification avec stockage local pour le token JWT et le rôle utilisateur.
+- Permissions UI basées sur les rôles (ex. : bouton "Ajouter Employé" masqué pour Clerk/Financiere).
+- Tableaux de bord spécifiques pour Admin, Financiere, OperationsManager, et Clerk.
+- Exportation CSV, filtres, et rapports interactifs.
+- Intégration avec le chatbot Rasa pour les requêtes dynamiques.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Prérequis
+- Node.js 18+
+- Angular CLI 16+
+- Backend Spring Boot en cours d'exécution sur `http://localhost:8091`.
 
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Installation
+1. Clonez le dépôt :
+   ```bash
+   git clone git@github.com:votre-utilisateur/bna-angular-frontend.git
+   cd bna-angular-frontend
