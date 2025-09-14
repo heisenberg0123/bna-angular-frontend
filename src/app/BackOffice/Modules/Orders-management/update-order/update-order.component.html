@@ -1,0 +1,58 @@
+<main id="main" class="main">
+  <div class="p-5" style="max-width: 500px; margin: 40px auto;">
+    <h2 style="text-align:left; color:#059669; margin-bottom:24px;">Update Order</h2>
+    <form [formGroup]="updateOrderForm" (ngSubmit)="onSubmit()">
+      <div>
+        <label for="supplier">Supplier</label>
+        <select id="supplier" formControlName="supplier" class="order-select">
+          <option value="" disabled>Select Supplier</option>
+          <option *ngFor="let sup of suppliers" [value]="sup.id">{{ sup.name }}</option>
+        </select>
+        <div *ngIf="updateOrderForm.get('supplier')?.touched && updateOrderForm.get('supplier')?.invalid">
+          <small class="error">Supplier is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="material">Material</label>
+        <select id="material" formControlName="material" class="order-select">
+          <option value="" disabled>Select Material</option>
+          <option *ngFor="let mat of materials" [value]="mat.id">{{ mat.name }}</option>
+        </select>
+        <div *ngIf="updateOrderForm.get('material')?.touched && updateOrderForm.get('material')?.invalid">
+          <small class="error">Material is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="order_date">Order Date</label>
+        <input id="order_date" formControlName="order_date" type="date" class="order-select" placeholder="Order Date">
+        <div *ngIf="updateOrderForm.get('order_date')?.touched && updateOrderForm.get('order_date')?.invalid">
+          <small class="error">Order date is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="quantity_ordered">Quantity Ordered</label>
+        <input id="quantity_ordered" formControlName="quantity_ordered" type="number" class="order-select" placeholder="Quantity">
+        <div *ngIf="updateOrderForm.get('quantity_ordered')?.touched && updateOrderForm.get('quantity_ordered')?.invalid">
+          <small class="error">Quantity must be at least 1.</small>
+        </div>
+      </div>
+      <div>
+        <label for="status">Status</label>
+        <input id="status" formControlName="status" type="text" class="order-select" placeholder="Status">
+        <div *ngIf="updateOrderForm.get('status')?.touched && updateOrderForm.get('status')?.invalid">
+          <small class="error">Status is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="total_cost">Total Cost</label>
+        <input id="total_cost" formControlName="total_cost" type="number" class="order-select" placeholder="Total Cost">
+        <div *ngIf="updateOrderForm.get('total_cost')?.touched && updateOrderForm.get('total_cost')?.invalid">
+          <small class="error">Total cost must be at least 0.</small>
+        </div>
+      </div>
+      <button type="submit" class="order-action-btn" [disabled]="updateOrderForm.invalid || isSubmitting">
+        Update Order
+      </button>
+    </form>
+  </div>
+</main>

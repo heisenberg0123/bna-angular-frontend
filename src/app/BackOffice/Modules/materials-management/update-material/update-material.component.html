@@ -1,0 +1,31 @@
+<main id="main" class="main">
+  <div class="p-5" style="max-width: 500px; margin: 40px auto;">
+    <h2 style="text-align:left; color:#059669; margin-bottom:24px;">Update Material</h2>
+    <form [formGroup]="updateMaterialForm" (ngSubmit)="onSubmit()">
+      <div>
+        <label for="name">Name</label>
+        <input id="name" formControlName="name" type="text" class="material-select" placeholder="Material Name">
+        <div *ngIf="updateMaterialForm.get('name')?.touched && updateMaterialForm.get('name')?.invalid">
+          <small class="error">Name is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="quantity">Quantity</label>
+        <input id="quantity" formControlName="quantity" type="number" class="material-select" placeholder="Quantity">
+        <div *ngIf="updateMaterialForm.get('quantity')?.touched && updateMaterialForm.get('quantity')?.invalid">
+          <small class="error">Quantity must be at least 1.</small>
+        </div>
+      </div>
+      <div>
+        <label for="type">Type</label>
+        <input id="type" formControlName="type" type="text" class="material-select" placeholder="Type">
+        <div *ngIf="updateMaterialForm.get('type')?.touched && updateMaterialForm.get('type')?.invalid">
+          <small class="error">Type is required.</small>
+        </div>
+      </div>
+      <button type="submit" class="material-action-btn" [disabled]="updateMaterialForm.invalid || isSubmitting">
+        Update Material
+      </button>
+    </form>
+  </div>
+</main>

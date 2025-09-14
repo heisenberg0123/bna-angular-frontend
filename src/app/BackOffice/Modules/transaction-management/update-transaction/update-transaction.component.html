@@ -1,0 +1,38 @@
+<main id="main" class="main">
+  <div class="p-5" style="max-width: 500px; margin: 40px auto;">
+    <h2 style="text-align:left; color:#059669; margin-bottom:24px;">Update Transaction</h2>
+    <form [formGroup]="updateTransactionForm" (ngSubmit)="onSubmit()">
+      <div>
+        <label for="quantity">Quantity</label>
+        <input id="quantity" formControlName="quantity" type="number" class="transaction-select" placeholder="Quantity">
+        <div *ngIf="updateTransactionForm.get('quantity')?.touched && updateTransactionForm.get('quantity')?.invalid">
+          <small class="error">Quantity must be at least 1.</small>
+        </div>
+      </div>
+      <div>
+        <label for="date">Date</label>
+        <input id="date" formControlName="date" type="date" class="transaction-select" placeholder="Date">
+        <div *ngIf="updateTransactionForm.get('date')?.touched && updateTransactionForm.get('date')?.invalid">
+          <small class="error">Date is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="material">Material</label>
+        <input id="material" formControlName="material" type="text" class="transaction-select" placeholder="Material">
+        <div *ngIf="updateTransactionForm.get('material')?.touched && updateTransactionForm.get('material')?.invalid">
+          <small class="error">Material is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="employee">Employee</label>
+        <input id="employee" formControlName="employee" type="text" class="transaction-select" placeholder="Employee">
+        <div *ngIf="updateTransactionForm.get('employee')?.touched && updateTransactionForm.get('employee')?.invalid">
+          <small class="error">Employee is required.</small>
+        </div>
+      </div>
+      <button type="submit" class="transaction-action-btn" [disabled]="updateTransactionForm.invalid || isSubmitting">
+        Update Transaction
+      </button>
+    </form>
+  </div>
+</main>

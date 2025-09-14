@@ -1,0 +1,100 @@
+<main id="main" class="main">
+  <div class="p-5">
+    <!-- Export Button -->
+    <button class="order-action-btn" (click)="exportToCSV()">Export CSV</button>
+    <button class="order-action-btn" (click)="saveReport()">Save as Report</button>
+    <button class="order-action-btn" (click)="goToReportsList()">Go to Reports List</button>
+
+    <!-- Group By Selector -->
+    <button class="order-action-btn" (click)="router.navigate(['/dashboard/order/add-order'])"[hidden]="q">
+  + Add Order
+</button>
+
+    <div class="mb-2">
+      <label for="groupBy">Group by: </label>
+      <select id="groupBy" class="order-select" [(ngModel)]="selectedGroupBy" (change)="onGroupByChange()">
+        <option *ngFor="let attr of groupByAttributes" [value]="attr">{{ attr | titlecase }}</option>
+      </select>
+    </div>
+
+    <!-- Chart Type Selector -->
+    <div class="mb-2">
+      <label for="chartType">Choose chart type: </label>
+      <select id="chartType" class="order-select" [(ngModel)]="selectedChartType" (change)="onChartTypeChange()">
+        <option *ngFor="let type of chartTypes" [value]="type">{{ type | titlecase }}</option>
+      </select>
+    </div>
+
+    <!-- Chart -->
+    <div *ngIf="filteredOrders.length > 0" class="order-chart-container">
+      <canvas #orderChart></canvas>
+    </div>
+
+    <!-- Dynamic Filter Builder -->
+    <div class="filter-builder" style="margin-bottom: 16px;">
+      <div *ngFor="let filter of dynamicFilters; let i = index" class="filter-row" style="margin-bottom: 8px;">
+        <select [(ngModel)]="filter.attribute" (change)="filter.type = getFilterTypes(filter.attribute)[0]">
+          <option *ngFor="let attr of filterableAttributes" [value]="attr.name">{{ attr.label }}</option>
+        </select>
+        <select [(ngModel)]="filter.type">
+          <option *ngFor="let op of getFilterTypes(filter.attribute)" [value]="op">{{ op }}</option>
+        </select>
+        <input *ngIf="filter.type !== 'between'" [(ngModel)]="filter.value" [type]="getInputType(filter.attribute)" />
+        <span *ngIf="filter.type === 'between'">
+          <input [(ngModel)]="filter.value" [type]="getInputType(filter.attribute)" placeholder="Min" style="width: 80px;" />
+          <span>to</span>
+          <input [(ngModel)]="filter.value2" [type]="getInputType(filter.attribute)" placeholder="Max" style="width: 80px;" />
+        </span>
+        <button type="button" (click)="removeFilter(i)">Remove</button>
+      </div>
+      <button type="button" (click)="addFilter()">+ Add Filter</button>
+      <button type="button" (click)="applyDynamicFilters()">Search</button>
+    </div>
+
+
+
+
+     <div class="mb-3 d-flex align-items-center">
+             <h3><label style="color: brown;" for="currency" class="me-2">Select Currency:</label></h3>
+              <select id="currency" [(ngModel)]="selectedCurrency" class="form-control form-control-sm" style="width: auto;">
+                <option value="TND">TND</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+              </select>
+            </div>
+
+    <!-- Filtered Orders Table -->
+    <table *ngIf="showTable" class="order-table" style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Supplier</th>
+          <th>Material</th>
+          <th>Order Date</th>
+          <th>Quantity Ordered</th>
+          <th>Status</th>
+          <th>Total Cost ({{selectedCurrency}})</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let order of filteredOrders">
+          <td>{{ order?.id }}</td>
+          <td>{{ order?.supplier.name || order?.supplier }}</td>
+          <td>{{ order?.material.name || order?.material }}</td>
+          <td>{{ order?.order_date }}</td>
+          <td>{{ order?.quantity_ordered }}</td>
+          <td>{{ order?.status }}</td>
+          <td>{{convertCurrency(order?.total_cost ?? 0) | number:'1.2-2'}}</td>
+          <td>
+  <button class="order-action-btn" (click)="router.navigate(['/dashboard/order/update-order', order.id])"[hidden]="u">
+    Update
+  </button>
+  <button class="order-action-btn" (click)="deleteOrder(order.id)"[hidden]="d">
+    Delete
+  </button>
+</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>

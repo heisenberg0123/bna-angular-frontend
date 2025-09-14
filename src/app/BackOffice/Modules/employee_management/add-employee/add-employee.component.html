@@ -1,0 +1,31 @@
+<main id="main" class="main">
+  <div class="p-5" style="max-width: 500px; margin: 40px auto;">
+    <h2 style="text-align:left; color:#059669; margin-bottom:24px;">Add Employee</h2>
+    <form [formGroup]="addEmployeeForm" (ngSubmit)="onSubmit()">
+      <div>
+        <label for="name">Name</label>
+        <input id="name" formControlName="name" type="text" class="employee-select" placeholder="Employee Name">
+        <div *ngIf="addEmployeeForm.get('name')?.touched && addEmployeeForm.get('name')?.invalid">
+          <small class="error">Name is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="department">Department</label>
+        <input id="department" formControlName="department" type="text" class="employee-select" placeholder="Department">
+        <div *ngIf="addEmployeeForm.get('department')?.touched && addEmployeeForm.get('department')?.invalid">
+          <small class="error">Department is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="role">Role</label>
+        <input id="role" formControlName="role" type="text" class="employee-select" placeholder="Role">
+        <div *ngIf="addEmployeeForm.get('role')?.touched && addEmployeeForm.get('role')?.invalid">
+          <small class="error">Role is required.</small>
+        </div>
+      </div>
+      <button type="submit" class="employee-action-btn" [disabled]="addEmployeeForm.invalid || isSubmitting">
+        Add Employee
+      </button>
+    </form>
+  </div>
+</main>

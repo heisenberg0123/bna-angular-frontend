@@ -1,0 +1,44 @@
+<main id="main" class="main">
+  <div class="p-5" style="max-width: 500px; margin: 40px auto;">
+    <h2 style="text-align:left; color:#059669; margin-bottom:24px;">Add Transaction</h2>
+    <form [formGroup]="addTransactionForm" (ngSubmit)="onSubmit()">
+      <div>
+        <label for="quantity">Quantity</label>
+        <input id="quantity" formControlName="quantity" type="number" class="transaction-select" placeholder="Quantity">
+        <div *ngIf="addTransactionForm.get('quantity')?.touched && addTransactionForm.get('quantity')?.invalid">
+          <small class="error">Quantity must be at least 1.</small>
+        </div>
+      </div>
+      <div>
+        <label for="date">Date</label>
+        <input id="date" formControlName="date" type="date" class="transaction-select" placeholder="Date">
+        <div *ngIf="addTransactionForm.get('date')?.touched && addTransactionForm.get('date')?.invalid">
+          <small class="error">Date is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="material">Material</label>
+        <select id="material" formControlName="material" class="transaction-select">
+          <option value="" disabled selected>Select Material</option>
+          <option *ngFor="let mat of materials" [value]="mat.id">{{ mat.name }}</option>
+        </select>
+        <div *ngIf="addTransactionForm.get('material')?.touched && addTransactionForm.get('material')?.invalid">
+          <small class="error">Material is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="employee">Employee</label>
+        <select id="employee" formControlName="employee" class="transaction-select">
+          <option value="" disabled selected>Select Employee</option>
+          <option *ngFor="let emp of employees" [value]="emp.id">{{ emp.name }}</option>
+        </select>
+        <div *ngIf="addTransactionForm.get('employee')?.touched && addTransactionForm.get('employee')?.invalid">
+          <small class="error">Employee is required.</small>
+        </div>
+      </div>
+      <button type="submit" class="transaction-action-btn" [disabled]="addTransactionForm.invalid || isSubmitting">
+        Add Transaction
+      </button>
+    </form>
+  </div>
+</main>

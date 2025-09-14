@@ -1,0 +1,174 @@
+<!-- ======= Header ======= -->
+<header id="header" class="header fixed-top d-flex align-items-center">
+
+  <div class="d-flex align-items-center justify-content-between">
+    <a routerLink="/dashboard" class="logo d-flex align-items-center no-underline">
+
+      <span class="d-none d-lg-block">Reporting Admin</span>
+    </a>
+
+  </div><!-- End Logo -->
+
+
+
+  <nav class="header-nav ms-auto">
+    <ul class="d-flex align-items-center">
+
+
+
+
+
+
+      <li class="nav-item dropdown pe-3">
+
+        <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
+          <img src="" alt="Profile" class="rounded-circle">
+        </a><!-- End Profile Iamge Icon -->
+
+        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+          <li class="dropdown-header">
+            <span>Super Admin</span>
+          </li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+
+          <li>
+            <a class="dropdown-item d-flex align-items-center" routerLink="/dashboard/user/management-profile">
+              <i class="bi bi-person"></i>
+              <span>My Profile</span>
+            </a>
+          </li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+
+          <li>
+            <a class="dropdown-item d-flex align-items-center" routerLink="/dashboard/user/management-profile">
+              <i class="bi bi-gear"></i>
+            </a>
+          </li>
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+
+
+          <li>
+            <hr class="dropdown-divider">
+          </li>
+
+          <li>
+            <a class="dropdown-item d-flex align-items-center" routerLink="/signin">
+              <i class="bi bi-box-arrow-right"></i>
+            </a>
+          </li>
+
+        </ul><!-- End Profile Dropdown Items -->
+      </li><!-- End Profile Nav -->
+
+    </ul>
+  </nav><!-- End Icons Navigation -->
+
+</header><!-- End Header -->
+
+<!-- ======= Sidebar ======= -->
+<aside id="sidebar" class="sidebar">
+  <ul class="sidebar-nav" id="sidebar-nav">
+
+    <!-- Dashboard Link -->
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/dashboard">
+        <i class="bi bi-grid"></i>
+        <span>Dashboard</span>
+      </a>
+    </li><!-- End Dashboard Nav -->
+
+    <!-- Components Dropdown (Custom Toggle) -->
+    <li class="nav-item">
+      <a class="nav-link " href="javascript:void(0)" onclick="toggleDropdown('componentsDropdown')">
+        <i class="bi bi-menu-button-wide"></i>
+        <a class="nav-link no-underline" routerLink="/dashboard/signup"></a>
+        <span>users creation</span>
+
+      </a>
+      <ul id="componentsDropdown" class="nav-content " style="display: none;">
+        <li>
+          <a routerLink="/dashboard/signup" class="no-underline">
+            <i class="bi bi-circle"></i>
+            <span>users creation</span>
+          </a>
+        </li>
+        <li [hidden]="q">
+          <a routerLink="/dashboard/user/addUser" class="no-underline">
+            <i class="bi bi-circle"></i>
+            <span>users creation</span>
+
+
+
+
+          </a>
+        </li>
+
+      </ul>
+    </li><!-- End Components Dropdown -->
+
+    <!-- Another Example Dropdown for Additional Components -->
+     <li class="nav-item"  [hidden]="q">
+      <a class="nav-link" routerLink="/dashboard/signup">
+        <i class="bi bi-person"></i>
+        <span>Users Creation</span>
+      </a>
+    </li><!-- End Other Components Dropdown -->
+
+    <!-- Pages Heading -->
+    <li class="nav-heading">Tables</li>
+
+    <!-- Material Table Link -->
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/dashboard/material/material-list">
+        <i class="bi bi-box"></i>
+        <span>Material</span>
+      </a>
+    </li>
+    <!-- Employee Table Link -->
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/dashboard/employee/employee-list">
+        <i class="bi bi-people"></i>
+        <span>Employee</span>
+      </a>
+    </li>
+    <!-- Transaction Table Link -->
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/dashboard/transaction/transaction-list">
+        <i class="bi bi-cash"></i>
+        <span>Transaction</span>
+      </a>
+    </li>
+
+    <!-- Profile Page Link -->
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/dashboard/employee/reports-list">
+        <i class="bi bi-person"></i>
+        <span>Reports</span>
+      </a>
+    </li><!-- End Profile Page Nav -->
+
+    <!-- messagerie Page Link -->
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/dashboard/supplier/suppliers-list">
+        <i class="bi bi-envelope"></i>
+        <span>SUppliers</span>
+      </a>
+    </li><!-- End Contact Page Nav -->
+
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/dashboard/order/orders-list">
+        <i class="bi bi-box-arrow-right"></i>
+        <span>Orders Suppliers</span>
+      </a>
+    </li><!-- End Logout Nav -->
+
+  </ul>
+</aside><!-- End Sidebar -->
+
+

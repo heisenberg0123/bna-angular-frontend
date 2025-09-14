@@ -1,0 +1,147 @@
+<main id="main" class="main">
+  <div>
+    <div class="p-5">
+      <!-- Export Button -->
+      <button class="material-action-btn" (click)="exportToCSV()">Export CSV</button>
+
+      <!-- Save Report Button -->
+<button class="employee-action-btn" (click)="showSaveReportInput()">Save as Report</button>
+<div *ngIf="isSavingReport" style="margin-top: 10px;">
+  <input type="text" [(ngModel)]="reportName" placeholder="Enter report name" style="padding: 6px; border-radius: 4px; border: 1px solid #ccc;">
+  <button class="employee-action-btn" (click)="saveReport()">Confirm Save</button>
+  <button class="employee-action-btn" (click)="isSavingReport = false">Cancel</button>
+</div>
+      <!-- Go to Reports List Button -->
+      <button class="material-action-btn" (click)="goToReportsList()">Go to Reports List</button>
+
+      <!-- Group By Selector -->
+
+
+<button class="employee-action-btn" (click)="router.navigate(['/dashboard/material/add-material'])"[hidden]="q">
+  + Add Material
+</button>
+        <table *ngIf="showTable" class="material-table" style="width: 100%; border-collapse: collapse;">
+        <thead>
+          <tr>
+            <th style="border: 1px solid #ccc; padding: 8px;">ID</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Name</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Quantity</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let mat of filteredMaterials">
+            <td style="border: 1px solid #ccc; padding: 8px;">{{ mat.id }}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">{{ mat.name }}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">{{ mat.quantity }}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">{{ mat.type }}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">
+  <button class="employee-action-btn" (click)="router.navigate(['/dashboard/material/update-material', mat.id])"[hidden]="u">
+    Update
+  </button>
+   <button class="employee-action-btn" (click)="deleteMaterial(mat.id)"[hidden]="d">
+    Delete
+  </button>
+</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="mb-2">
+        <label for="groupBy">Group by: </label>
+        <select id="groupBy" class="material-select" [(ngModel)]="selectedGroupBy" (change)="onGroupByChange()">
+          <option *ngFor="let attr of groupByAttributes" [value]="attr">{{ attr | titlecase }}</option>
+        </select>
+      </div>
+
+      <!-- Chart Type Selector -->
+      <div class="mb-2">
+        <label for="chartType">Choose chart type: </label>
+        <select id="chartType" class="material-select" [(ngModel)]="selectedChartType" (change)="onChartTypeChange()">
+          <option *ngFor="let type of chartTypes" [value]="type">{{ type | titlecase }}</option>
+        </select>
+      </div>
+
+      <!-- Chart -->
+      <div *ngIf="filteredMaterials.length > 0" class="material-chart-container">
+        <canvas #materialChart></canvas>
+      </div>
+
+      <!-- Dynamic Filter Builder -->
+      <div class="filter-builder" style="margin-bottom: 16px;">
+        <div *ngFor="let filter of dynamicFilters; let i = index" class="filter-row" style="margin-bottom: 8px;">
+          <!-- Attribute Dropdown -->
+          <select [(ngModel)]="filter.attribute" (change)="filter.type = getFilterTypes(filter.attribute)[0]">
+            <option *ngFor="let attr of filterableAttributes" [value]="attr.name">{{ attr.label }}</option>
+          </select>
+          <!-- Filter Type Dropdown -->
+          <select [(ngModel)]="filter.type">
+            <option *ngFor="let op of getFilterTypes(filter.attribute)" [value]="op">{{ op }}</option>
+          </select>
+          <!-- Value Input -->
+          <input
+            *ngIf="filter.type !== 'between'"
+            [(ngModel)]="filter.value"
+            [type]="getInputType(filter.attribute)" />
+          <!-- For 'between', show two inputs -->
+          <span *ngIf="filter.type === 'between'">
+            <input
+              [(ngModel)]="filter.value"
+              [type]="getInputType(filter.attribute)"
+              placeholder="Min" style="width: 80px;" />
+            <span>to</span>
+            <input
+              [(ngModel)]="filter.value2"
+              [type]="getInputType(filter.attribute)"
+              placeholder="Max" style="width: 80px;" />
+          </span>
+          <!-- Remove Filter Button -->
+          <button type="button" (click)="removeFilter(i)">Remove</button>
+        </div>
+        <!-- Add Filter and Search Buttons -->
+        <button type="button" (click)="addFilter()">+ Add Filter</button>
+        <button type="button" (click)="applyDynamicFilters()">Search</button>
+      </div>
+
+      <!-- Filtered Materials Table (only after Search) -->
+
+
+      <!-- General Materials Table -->
+      <h3>General Material Prices</h3>
+      <table class="material-table" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+        <thead>
+          <tr>
+            <th style="border: 1px solid #ccc; padding: 8px;">Name</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Price (TND)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let mat of generalPrices">
+            <td style="border: 1px solid #ccc; padding: 8px;">{{ mat.name }}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">
+              {{ mat.price | currency: 'TND' : 'symbol-narrow' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- New Supplier News Table -->
+      <h3>Supplier News Updates</h3>
+      <table class="material-table" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+        <thead>
+          <tr>
+            <th style="border: 1px solid #ccc; padding: 8px;">News Title</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Description</th>
+            <th style="border: 1px solid #ccc; padding: 8px;">Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let news of supplierNews">
+            <td style="border: 1px solid #ccc; padding: 8px;">{{ news.title }}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;">{{ news.description }}</td>
+            <td style="border: 1px solid #ccc; padding: 8px;"><a [href]="news.url" target="_blank">Read More</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,54 @@
+<main id="main" class="main">
+  <div class="reports-list-container">
+    <h2 class="reports-list-title">Saved Reports</h2>
+    <ul class="reports-list-ul">
+      <li *ngFor="let report of reports" class="reports-list-item">
+        <span class="reports-list-info">
+          <b>{{ report.name }}</b> | {{ report.entityType | titlecase }} | {{ report.createdAt | date:'short' }}
+        </span>
+        <div>
+          <button class="reports-list-btn" (click)="viewReport(report)" [disabled]="!report.id" style="background-color: blue;">View</button>
+          <button class="reports-list-btn" (click)="editReport(report)" [disabled]="!report.id" style="background-color: green;">Edit</button>
+          <button class="reports-list-btn" (click)="deleteReport(report)" [disabled]="!report.id" style="background-color: red " >Delete</button>
+          <button (click)="openAddJobDialog(report)" [disabled]="!report.id" 
+                  [ngClass]="{'disabled-button': !report.id || !newJobDateTime || !newJobFormat}" style="color:violet" >
+            Schedule Export
+          </button>
+          <button *ngIf="report.scheduledExport && parseScheduledExport(report.scheduledExport).done"
+                  (click)="downloadReport(report.id!, parseScheduledExport(report.scheduledExport).filePath)"
+                  [disabled]="isDownloaded(report.id!)"
+                  style="opacity: 0.5;">Download (Manual)</button><br>  <br>
+          <button (click)="resetDownload(report.id!)" class="reports-list-btn">Reset Download</button>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Job Scheduling Form -->
+    <div class="job-scheduling-form mt-3">
+      <label for="jobDateTime">Schedule Date & Time:</label>
+      <input type="datetime-local" id="jobDateTime" [(ngModel)]="newJobDateTime"
+             [min]="minDateTime" />
+      <label for="jobFormat">Format:</label>
+      <select id="jobFormat" [(ngModel)]="newJobFormat">
+        <option value="csv">CSV</option>
+        <option value="pdf">PDF</option>
+      </select>
+    </div>
+  </div>
+</main>
+
+<style>
+  .disabled-button {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .reports-list-btn {
+    margin-right: 5px;
+  }
+  .job-scheduling-form {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+</style>

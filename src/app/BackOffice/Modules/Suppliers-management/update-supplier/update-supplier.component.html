@@ -1,0 +1,38 @@
+<main id="main" class="main">
+  <div class="p-5" style="max-width: 500px; margin: 40px auto;">
+    <h2 style="text-align:left; color:#059669; margin-bottom:24px;">Update Supplier</h2>
+    <form [formGroup]="updateSupplierForm" (ngSubmit)="onSubmit()">
+      <div>
+        <label for="name">Name</label>
+        <input id="name" formControlName="name" type="text" class="supplier-select" placeholder="Supplier Name">
+        <div *ngIf="updateSupplierForm.get('name')?.touched && updateSupplierForm.get('name')?.invalid">
+          <small class="error">Name is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="contract_person">Contract Person</label>
+        <input id="contract_person" formControlName="contract_person" type="text" class="supplier-select" placeholder="Contract Person">
+        <div *ngIf="updateSupplierForm.get('contract_person')?.touched && updateSupplierForm.get('contract_person')?.invalid">
+          <small class="error">Contract Person is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="phone">Phone</label>
+        <input id="phone" formControlName="phone" type="text" class="supplier-select" placeholder="Phone">
+        <div *ngIf="updateSupplierForm.get('phone')?.touched && updateSupplierForm.get('phone')?.invalid">
+          <small class="error">Phone is required.</small>
+        </div>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input id="email" formControlName="email" type="email" class="supplier-select" placeholder="Email">
+        <div *ngIf="updateSupplierForm.get('email')?.touched && updateSupplierForm.get('email')?.invalid">
+          <small class="error">Valid email is required.</small>
+        </div>
+      </div>
+      <button type="submit" class="supplier-action-btn" [disabled]="updateSupplierForm.invalid || isSubmitting">
+        Update Supplier
+      </button>
+    </form>
+  </div>
+</main>

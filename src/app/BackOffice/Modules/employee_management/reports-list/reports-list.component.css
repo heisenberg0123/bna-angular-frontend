@@ -1,0 +1,108 @@
+.reports-list-container {
+  max-width: 700px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+
+.reports-list-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #059669;
+  margin-bottom: 24px;
+}
+
+.reports-list-ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.reports-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8fafc;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.reports-list-info {
+  font-size: 1.1rem;
+  color: #222;
+  font-weight: 500;
+}
+
+.reports-list-btn,
+.job-scheduling-form button,
+button.download-btn {
+  background: #059669;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  margin-right: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  display: inline-block;
+}
+
+.reports-list-btn:last-child,
+.job-scheduling-form button:last-child,
+button.download-btn:last-child {
+  margin-right: 0;
+}
+
+.reports-list-btn:hover,
+.job-scheduling-form button:hover,
+button.download-btn:hover {
+  background: #047857;
+}
+
+.disabled-button,
+.reports-list-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #d1d5db;
+  color: #888;
+}
+
+.job-scheduling-form {
+  margin-top: 30px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: #f8fafc;
+  padding: 16px 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.job-scheduling-form label {
+  font-weight: 500;
+  color: #059669;
+}
+
+.job-scheduling-form input,
+.job-scheduling-form select {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: #fff;
+  transition: border 0.2s;
+}
+
+.job-scheduling-form input:focus,
+.job-scheduling-form select:focus {
+  border-color: #059669;
+  outline: none;
+}

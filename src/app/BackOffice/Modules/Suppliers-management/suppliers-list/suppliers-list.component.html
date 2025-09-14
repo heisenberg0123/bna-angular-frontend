@@ -1,0 +1,89 @@
+<main id="main" class="main">
+  <div class="p-5">
+    <!-- Export Button -->
+    <button class="supplier-action-btn" (click)="exportToCSV()">Export CSV</button>
+<button class="employee-action-btn" (click)="showSaveReportInput()">Save as Report</button>
+<div *ngIf="isSavingReport" style="margin-top: 10px;">
+  <input type="text" [(ngModel)]="reportName" placeholder="Enter report name" style="padding: 6px; border-radius: 4px; border: 1px solid #ccc;">
+  <button class="employee-action-btn" (click)="saveReport()">Confirm Save</button>
+  <button class="employee-action-btn" (click)="isSavingReport = false">Cancel</button>
+</div>    <button class="supplier-action-btn" (click)="goToReportsList()">Go to Reports List</button>
+
+    <!-- Group By Selector -->
+
+     <button class="employee-action-btn" (click)="router.navigate(['/dashboard/supplier/add-supplier'])"  [hidden]="q">
+  + Add Supplier
+</button>
+        <!-- Filtered Suppliers Table -->
+    <table *ngIf="showTable" class="supplier-table" style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th style="border: 1px solid #ccc; padding: 8px;">ID</th>
+          <th style="border: 1px solid #ccc; padding: 8px;">Name</th>
+          <th style="border: 1px solid #ccc; padding: 8px;">Contract Person</th>
+          <th style="border: 1px solid #ccc; padding: 8px;">Phone</th>
+          <th style="border: 1px solid #ccc; padding: 8px;">Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let sup of filteredSuppliers">
+          <td style="border: 1px solid #ccc; padding: 8px;">{{ sup.id }}</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">{{ sup.name }}</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">{{ sup.contract_person }}</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">{{ sup.phone }}</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">{{ sup.email }}</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">
+  <button class="supplier-action-btn" (click)="router.navigate(['/dashboard/supplier/update-supplier', sup.id])"  [hidden]="d">
+    Update
+  </button>
+  <button class="supplier-action-btn" (click)="deleteSupplier(sup.id)" [hidden]="u">
+    Delete
+  </button>
+</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="mb-2">
+      <label for="groupBy">Group by: </label>
+      <select id="groupBy" class="supplier-select" [(ngModel)]="selectedGroupBy" (change)="onGroupByChange()">
+        <option *ngFor="let attr of groupByAttributes" [value]="attr">{{ attr | titlecase }}</option>
+      </select>
+    </div>
+
+    <!-- Chart Type Selector -->
+    <div class="mb-2">
+      <label for="chartType">Choose chart type: </label>
+      <select id="chartType" class="supplier-select" [(ngModel)]="selectedChartType" (change)="onChartTypeChange()">
+        <option *ngFor="let type of chartTypes" [value]="type">{{ type | titlecase }}</option>
+      </select>
+    </div>
+
+    <!-- Chart -->
+    <div *ngIf="filteredSuppliers.length > 0" class="supplier-chart-container">
+      <canvas #supplierChart></canvas>
+    </div>
+
+    <!-- Dynamic Filter Builder -->
+    <div class="filter-builder" style="margin-bottom: 16px;">
+      <div *ngFor="let filter of dynamicFilters; let i = index" class="filter-row" style="margin-bottom: 8px;">
+        <select [(ngModel)]="filter.attribute" (change)="filter.type = getFilterTypes(filter.attribute)[0]">
+          <option *ngFor="let attr of filterableAttributes" [value]="attr.name">{{ attr.label }}</option>
+        </select>
+        <select [(ngModel)]="filter.type">
+          <option *ngFor="let op of getFilterTypes(filter.attribute)" [value]="op">{{ op }}</option>
+        </select>
+        <input *ngIf="filter.type !== 'between'" [(ngModel)]="filter.value" [type]="getInputType(filter.attribute)" />
+        <span *ngIf="filter.type === 'between'">
+          <input [(ngModel)]="filter.value" [type]="getInputType(filter.attribute)" placeholder="Min" style="width: 80px;" />
+          <span>to</span>
+          <input [(ngModel)]="filter.value2" [type]="getInputType(filter.attribute)" placeholder="Max" style="width: 80px;" />
+        </span>
+        <button type="button" (click)="removeFilter(i)">Remove</button>
+      </div>
+      <button type="button" (click)="addFilter()" >+ Add Filter</button>
+      <button type="button" (click)="applyDynamicFilters()">Search</button>
+    </div>
+
+
+  </div>
+</main>

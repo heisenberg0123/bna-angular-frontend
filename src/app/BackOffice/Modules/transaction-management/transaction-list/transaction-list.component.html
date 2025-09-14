@@ -1,0 +1,114 @@
+<main id="main" class="main">
+  <div class="p-5">
+    <!-- Export Button -->
+    <button class="transaction-action-btn" (click)="exportToCSV()">Export CSV</button>
+
+    <!-- Save Report Button -->
+    <button class="employee-action-btn" (click)="showSaveReportInput()">Save as Report</button>
+    <div *ngIf="isSavingReport" style="margin-top: 10px;">
+      <input type="text" [(ngModel)]="reportName" placeholder="Enter report name" style="padding: 6px; border-radius: 4px; border: 1px solid #ccc;">
+      <button class="employee-action-btn" (click)="saveReport()">Confirm Save</button>
+      <button class="employee-action-btn" (click)="isSavingReport = false">Cancel</button>
+    </div>
+    <!-- Go to Reports List Button -->
+    <button class="transaction-action-btn" (click)="goToReportsList()">Go to Reports List</button>
+
+    <!-- Group By Selector -->
+    <button class="transaction-action-btn" (click)="router.navigate(['/dashboard/transaction/add-transaction'])"[hidden]="q">
+  + Add Transaction
+</button>
+    <!-- Filtered Transactions Table (only after Search) -->
+    <table *ngIf="showTable" class="transaction-table" style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th style="border: 1px solid #ccc; padding: 8px;">ID</th>
+          <th style="border: 1px solid #ccc; padding: 8px;">Date</th>
+          <th style="border: 1px solid #ccc; padding: 8px;">Quantity</th>
+          <th style="border: 1px solid #ccc; padding: 8px;">Material</th>
+          <th style="border: 1px solid #ccc; padding: 8px;">Employee</th>
+          <th style="border: 1px solid #ccc; padding: 8px;">Type</th> <!-- New column for button -->
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tran of filteredTransactions">
+          <td style="border: 1px solid #ccc; padding: 8px;">{{ tran.id }}</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">{{ tran.date }}</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">{{ tran.quantity }}</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">{{ tran.material.name || tran.material }}</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">{{ tran.employee.name || tran.employee }}</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">
+  <button class="employee-action-btn" (click)="router.navigate(['/dashboard/transaction/update-transaction', tran.id])"[hidden]="u">
+    Update
+  </button>
+  <button class="employee-action-btn" (click)="deleteTransaction(tran.id)"[hidden]="d">
+    Delete
+  </button>
+</td>
+          <td style="border: 1px solid #ccc; padding: 8px;">
+    <button
+              [style.background-color]="getTypeColor(tran.predictedType)"
+              [style.color]="getTextColor(tran.predictedType)"
+              style="padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer;"
+            >
+              {{ tran.predictedType || 'Loading...' }}
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="mb-2">
+      <label for="groupBy">Group by: </label>
+      <select id="groupBy" class="transaction-select" [(ngModel)]="selectedGroupBy" (change)="onGroupByChange()">
+        <option *ngFor="let attr of groupByAttributes" [value]="attr">{{ attr | titlecase }}</option>
+      </select>
+    </div>
+
+    <!-- Chart Type Selector -->
+    <div class="mb-2">
+      <label for="chartType">Choose chart type: </label>
+      <select id="chartType" class="transaction-select" [(ngModel)]="selectedChartType" (change)="onChartTypeChange()">
+        <option *ngFor="let type of chartTypes" [value]="type">{{ type | titlecase }}</option>
+      </select>
+    </div>
+
+    <!-- Chart -->
+    <div *ngIf="filteredTransactions.length > 0" class="transaction-chart-container">
+      <canvas #transactionChart></canvas>
+    </div>
+
+    <!-- Dynamic Filter Builder -->
+    <div class="filter-builder" style="margin-bottom: 16px;">
+      <div *ngFor="let filter of dynamicFilters; let i = index" class="filter-row" style="margin-bottom: 8px;">
+        <select [(ngModel)]="filter.attribute" (change)="filter.type = getFilterTypes(filter.attribute)[0]">
+          <option value="id">ID</option>
+          <option value="date">Date</option>
+          <option value="quantity">Quantity</option>
+          <option value="type">Type</option>
+          <option value="material">Material</option>
+          <option value="employee">Employee</option>
+        </select>
+        <select [(ngModel)]="filter.type">
+          <option *ngFor="let op of getFilterTypes(filter.attribute)" [value]="op">{{ op }}</option>
+        </select>
+        <input
+          *ngIf="filter.type !== 'between'"
+          [(ngModel)]="filter.value"
+          [type]="getInputType(filter.attribute)" />
+        <span *ngIf="filter.type === 'between'">
+          <input
+            [(ngModel)]="filter.value"
+            [type]="getInputType(filter.attribute)"
+            placeholder="Min" style="width: 80px;" />
+          <span>to</span>
+          <input
+            [(ngModel)]="filter.value2"
+            [type]="getInputType(filter.attribute)"
+            placeholder="Max" style="width: 80px;" />
+        </span>
+        <button type="button" (click)="removeFilter(i)">Remove</button>
+      </div>
+      <button type="button" (click)="addFilter()">+ Add Filter</button>
+      <button type="button" (click)="applyDynamicFilters()">Search</button>
+    </div>
+  </div>
+</main>
